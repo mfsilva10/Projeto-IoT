@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "author": "Smart Indoor Guardian",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": -150, "left": -100, "attrs": {} },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "pot",
+      "top": -254.2,
+      "left": 104.6,
+      "attrs": { "travelLength": "30" }
+    },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "rgb",
+      "top": -150,
+      "left": 350,
+      "attrs": { "common": "cathode" }
+    },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": -50, "left": 350, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay", "top": 150, "left": 200, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led_azul",
+      "top": 250,
+      "left": 400,
+      "attrs": { "color": "blue" }
+    },
+    { "type": "wokwi-resistor", "id": "r1", "top": 300, "left": 400, "attrs": { "value": "330" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_red",
+      "top": -130,
+      "left": 230,
+      "attrs": { "value": "330" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_green",
+      "top": -100,
+      "left": 230,
+      "attrs": { "value": "330" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_blue",
+      "top": -70,
+      "left": 230,
+      "attrs": { "value": "330" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht:VCC", "esp:3V3", "red", [] ],
+    [ "dht:GND", "esp:GND.1", "black", [] ],
+    [ "dht:SDA", "esp:4", "green", [] ],
+    [ "pot:VCC", "esp:3V3", "red", [] ],
+    [ "pot:GND", "esp:GND.1", "black", [] ],
+    [ "pot:SIG", "esp:34", "yellow", [] ],
+    [ "r_red:1", "esp:25", "red", [] ],
+    [ "r_red:2", "rgb:R", "red", [] ],
+    [ "r_green:1", "esp:32", "green", [] ],
+    [ "r_green:2", "rgb:G", "green", [] ],
+    [ "r_blue:1", "esp:33", "blue", [] ],
+    [ "r_blue:2", "rgb:B", "blue", [] ],
+    [ "rgb:COM", "esp:GND.2", "black", [] ],
+    [ "buzzer:2", "esp:27", "purple", [] ],
+    [ "buzzer:1", "esp:GND.2", "black", [] ],
+    [ "relay:VCC", "esp:5V", "red", [] ],
+    [ "relay:GND", "esp:GND.3", "black", [] ],
+    [ "relay:IN", "esp:26", "orange", [] ],
+    [ "relay:COM", "esp:5V", "red", [] ],
+    [ "relay:NO", "led_azul:A", "blue", [] ],
+    [ "led_azul:C", "r1:1", "black", [] ],
+    [ "r1:2", "esp:GND.3", "black", [] ]
+  ],
+  "dependencies": {}
+}
